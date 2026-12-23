@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7dce7">
+<title>Happy Birthday, Beautiful Girl</title>
+<style>
+:root{--pink:#d98eaa;--deep:#a94f75;--pale:#fff7fa;--ink:#684653}
+*{box-sizing:border-box} body{margin:0;background:#fffafb;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:auto;padding:34px 18px 56px}
+header{text-align:center;padding:26px 10px 20px}
+h1{font-weight:500;color:var(--deep);font-size:clamp(2rem,7vw,3rem);margin:0 0 10px}
+.sub{font:14px Arial,sans-serif;color:#a77b8b;letter-spacing:.08em}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 30px}
+button{border:1px solid #e8b9ca;background:#fff;color:var(--deep);border-radius:999px;padding:12px 22px;font-size:14px;cursor:pointer}
+button.active,button:hover{background:#f7dce7}
+section{display:none}section.active{display:block}
+h2{text-align:center;font-size:1.55rem;font-weight:500;color:var(--deep);margin:8px 0 20px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery img{width:100%;height:auto;display:block;border-radius:14px}
+video{width:100%;display:block;margin-top:14px;border-radius:14px;background:#f6e8ee}
+.letter{background:var(--pale);border:1px solid #f0d4df;border-radius:16px;padding:24px 22px;line-height:1.8;font-size:1.08rem;white-space:pre-line}
+footer{text-align:center;margin-top:32px;color:#c18a9f;font:13px Arial,sans-serif}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.letter{font-size:1rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Happy Birthday 🤍</h1>
+<div class="sub">A LITTLE PAGE MADE JUST FOR YOU</div>
+</header>
+<nav aria-label="Page menu">
+<button class="active" data-target="memories">Our Memories</button>
+<button data-target="letter">A Letter For You</button>
+</nav>
+<section id="memories" class="active">
+<h2>Our Memories</h2>
+<div class="gallery">
+<img src="assets/memory-1.webp" alt="A memory together">
+<img src="assets/memory-2.webp" alt="Another memory together">
+</div>
+<video controls playsinline preload="metadata">
+<source src="assets/birthday-video.mp4" type="video/mp4">
+Your browser does not support video playback.
+</video>
+</section>
+<section id="letter">
+<h2>A Letter For You</h2>
+<div class="letter">Happy birthday to my beautiful girl, you deserve the absolute world and I'll always love you.
+
+You never gave up on me and for that I am forever grateful and I will never give up on you I promise you that</div>
+</section>
+<footer>Made with love ♡</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const sections=[...document.querySelectorAll('main section')];
+buttons.forEach(button=>button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.toggle('active',b===button));
+  sections.forEach(s=>s.classList.toggle('active',s.id===button.dataset.target));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
